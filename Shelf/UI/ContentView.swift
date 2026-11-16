@@ -10,17 +10,17 @@ import SwiftUI
 struct ContentView: View {
 
     // MARK: - Properties
-    private let titles = [
-        "Interview with the Vampire: Anne Rice",
-        "Casino Royale: Ian Fleming",
-        "The Bourne Identity: Robert Ludlum",
-    ]
+    let library: Library
 
     // MARK: - View
     var body: some View {
         NavigationStack {
-            List(titles, id: \.self) { title in
-                Text(title)
+            List(library.books) { book in
+                VStack(alignment: .leading) {
+                    Text(book.title)
+                    Text(book.author.displayName)
+                        .foregroundStyle(.secondary)
+                }
             }
             .navigationTitle("Shelf")
         }
@@ -28,5 +28,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView(library: .preview)
 }
