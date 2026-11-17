@@ -11,6 +11,7 @@ struct ContentView: View {
 
     // MARK: - Properties
     let library: Library
+    @State private var isAddingBook = false
 
     // MARK: - View
     var body: some View {
@@ -32,6 +33,18 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Shelf")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        isAddingBook = true
+                    } label: {
+                        Label("Add Book", systemImage: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $isAddingBook) {
+                AddBookView(library: library)
+            }
             .navigationDestination(for: Book.self) { book in
                 BookDetailView(book: book)
             }

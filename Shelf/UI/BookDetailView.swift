@@ -33,7 +33,7 @@ struct BookDetailView: View {
 
 // MARK: - Previews -
 #Preview {
-    NavigationStack{
+    NavigationStack {
         BookDetailView(book: Library.preview.books[0])
     }
 }
