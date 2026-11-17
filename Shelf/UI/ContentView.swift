@@ -21,6 +21,13 @@ struct ContentView: View {
                     Text(book.author.displayName)
                         .foregroundStyle(.secondary)
                 }
+                .swipeActions {
+                    Button(role: .destructive) {
+                        library.remove(book)
+                    } label: {
+                        Label("Delete", systemImage: "trash")
+                    }
+                }
             }
             .navigationTitle("Shelf")
         }
