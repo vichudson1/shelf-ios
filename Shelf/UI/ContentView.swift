@@ -16,10 +16,12 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List(library.books) { book in
-                VStack(alignment: .leading) {
-                    Text(book.title)
-                    Text(book.author.displayName)
-                        .foregroundStyle(.secondary)
+                NavigationLink(value: book) {
+                    VStack(alignment: .leading) {
+                        Text(book.title)
+                        Text(book.author.displayName)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .swipeActions {
                     Button(role: .destructive) {
@@ -30,6 +32,9 @@ struct ContentView: View {
                 }
             }
             .navigationTitle("Shelf")
+            .navigationDestination(for: Book.self) { book in
+                BookDetailView(book: book)
+            }
         }
     }
 }
