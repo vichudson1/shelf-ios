@@ -6,6 +6,7 @@
 //
 
 import Testing
+
 @testable import Shelf
 
 @MainActor
@@ -45,34 +46,44 @@ struct LibraryTests {
     func addKeepsDifferentAuthorsSeparate() throws {
         let library = Library()
 
-        try library.add(Book.sample(title: "Project Hail Mary",
-                                    author: Author(firstName: "Andy",
-                                                   lastName: "Weir")))
+        try library.add(
+            Book.sample(
+                title: "Project Hail Mary",
+                author: Author(
+                    firstName: "Andy",
+                    lastName: "Weir")))
 
-        try library.add(Book.sample(title: "The Martian",
-                                    author: Author(firstName: "Andy")))
+        try library.add(
+            Book.sample(
+                title: "The Martian",
+                author: Author(firstName: "Andy")))
 
         #expect(library.authors.count == 2)
     }
 
-    @Test("Matching authors are reused, ignoring case and extra spaces",
-          arguments: [
+    @Test(
+        "Matching authors are reused, ignoring case and extra spaces",
+        arguments: [
             ("Andy", "Weir"),
             ("andy", "weir"),
             ("ANDY", "WEIR"),
             ("aNdY", "wEiR"),
-            ("  Andy ", "Weir\n")
-          ])
+            ("  Andy ", "Weir\n"),
+        ])
     func addReusesMatchingAuthor(firstName: String, lastName: String) throws {
         let library = Library()
 
-        let book1 = Book.sample(title: "Project Hail Mary",
-                                author: Author(firstName: "Andy",
-                                               lastName: "Weir"))
+        let book1 = Book.sample(
+            title: "Project Hail Mary",
+            author: Author(
+                firstName: "Andy",
+                lastName: "Weir"))
 
-        let book2 = Book.sample(title: "The Martian",
-                                author: Author(firstName: firstName,
-                                               lastName: lastName))
+        let book2 = Book.sample(
+            title: "The Martian",
+            author: Author(
+                firstName: firstName,
+                lastName: lastName))
 
         try library.add(book1)
         try library.add(book2)

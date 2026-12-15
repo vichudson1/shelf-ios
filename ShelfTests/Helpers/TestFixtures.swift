@@ -8,8 +8,10 @@
 @testable import Shelf
 
 extension Book {
-    static func sample(title: String = "Dune",
-                       author: Author = Author(firstName: "Frank", lastName: "Herbert")) -> Book {
+    static func sample(
+        title: String = "Dune",
+        author: Author = Author(firstName: "Frank", lastName: "Herbert")
+    ) -> Book {
         Book(title: title, author: author, status: .unread)
     }
 }
