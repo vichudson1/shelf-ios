@@ -1,0 +1,45 @@
+{
+  "authors": [
+    {
+      "id": "6545A5E1-C608-4E37-AF9C-F07A166034F7",
+      "firstName": "Anne",
+      "lastName": "Rice"
+    },
+    {
+      "id": "CCF045C3-582A-44D2-8224-13C661E24F4E",
+      "firstName": "Ian",
+      "lastName": "Fleming"
+    },
+    {
+      "id": "3BA05B57-54C2-4528-83FE-E392362293D2",
+      "firstName": "Robert",
+      "lastName": "Ludlum"
+    }
+  ],
+  "books": [
+    {
+      "id": "304D5434-EA1E-49D6-A429-E12020DAEA23",
+      "title": "Interview with the Vampire",
+      "status": "read",
+      "authorID": "6545A5E1-C608-4E37-AF9C-F07A166034F7"
+    },
+    {
+      "id": "492C9034-4995-44ED-81E3-36DC10C8D715",
+      "title": "The Queen of the Damned",
+      "status": "reading",
+      "authorID": "6545A5E1-C608-4E37-AF9C-F07A166034F7"
+    },
+    {
+      "id": "CE2A5760-BF38-45B0-8D4E-780B7F52388E",
+      "title": "Casino Royale",
+      "status": "reading",
+      "authorID": "CCF045C3-582A-44D2-8224-13C661E24F4E"
+    },
+    {
+      "id": "82151293-7984-4DB2-8660-82E3AD6FA170",
+      "title": "The Bourne Identity",
+      "status": "unread",
+      "authorID": "3BA05B57-54C2-4528-83FE-E392362293D2"
+    }
+  ]
+}
