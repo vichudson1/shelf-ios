@@ -6,7 +6,7 @@
 //
 
 /// Where a reader is with a book.
-enum ReadingStatus: CaseIterable {
+enum ReadingStatus: String, CaseIterable, Codable {
     case unread
     case reading
     case read
