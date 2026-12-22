@@ -68,3 +68,6 @@ fastlane/test_output
 
 # Nova project settings
 /.nova
+
+# json-server working copy (start-server.sh rebuilds it from db.seed.json)
+/db.json
