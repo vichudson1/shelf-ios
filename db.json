@@ -1,6 +1,16 @@
 {
   "authors": [
     {
+      "id": "27C967A5-3A0C-486E-BE68-6E7EA9CB7822",
+      "firstName": "Neil",
+      "lastName": "Gaiman"
+    },
+    {
+      "id": "259EFD71-5D53-4696-B1B4-67534E330377",
+      "firstName": "Terry",
+      "lastName": "Pratchett"
+    },
+    {
       "id": "6545A5E1-C608-4E37-AF9C-F07A166034F7",
       "firstName": "Anne",
       "lastName": "Rice"
@@ -18,28 +28,37 @@
   ],
   "books": [
     {
+      "id": "7B12D57C-4946-40BF-9E9B-6796658BB9FC",
+      "title": "Good Omens",
+      "status": "unread",
+      "authorIDs": [
+        "27C967A5-3A0C-486E-BE68-6E7EA9CB7822",
+        "259EFD71-5D53-4696-B1B4-67534E330377"
+      ]
+    },
+    {
       "id": "304D5434-EA1E-49D6-A429-E12020DAEA23",
       "title": "Interview with the Vampire",
       "status": "read",
-      "authorID": "6545A5E1-C608-4E37-AF9C-F07A166034F7"
+      "authorIDs": ["6545A5E1-C608-4E37-AF9C-F07A166034F7"]
     },
     {
       "id": "492C9034-4995-44ED-81E3-36DC10C8D715",
       "title": "The Queen of the Damned",
       "status": "reading",
-      "authorID": "6545A5E1-C608-4E37-AF9C-F07A166034F7"
+      "authorIDs": ["6545A5E1-C608-4E37-AF9C-F07A166034F7"]
     },
     {
       "id": "CE2A5760-BF38-45B0-8D4E-780B7F52388E",
       "title": "Casino Royale",
       "status": "reading",
-      "authorID": "CCF045C3-582A-44D2-8224-13C661E24F4E"
+      "authorIDs": ["CCF045C3-582A-44D2-8224-13C661E24F4E"]
     },
     {
       "id": "82151293-7984-4DB2-8660-82E3AD6FA170",
       "title": "The Bourne Identity",
       "status": "unread",
-      "authorID": "3BA05B57-54C2-4528-83FE-E392362293D2"
+      "authorIDs": ["3BA05B57-54C2-4528-83FE-E392362293D2"]
     }
   ]
 }
