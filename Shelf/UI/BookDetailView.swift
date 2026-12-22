@@ -18,7 +18,7 @@ struct BookDetailView: View {
                 TextField("Title", text: $book.title, axis: .vertical)
             }
             Section {
-                LabeledContent("Author", value: book.author.displayName)
+                LabeledContent("Written by", value: book.authorsDisplayString)
                 Picker("Status", selection: $book.status) {
                     ForEach(ReadingStatus.allCases, id: \.self) { status in
                         Text(status.title)

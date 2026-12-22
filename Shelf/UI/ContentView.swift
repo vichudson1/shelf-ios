@@ -20,7 +20,7 @@ struct ContentView: View {
                 NavigationLink(value: book) {
                     VStack(alignment: .leading) {
                         Text(book.title)
-                        Text(book.author.displayName)
+                        Text(book.authorsDisplayString)
                             .foregroundStyle(.secondary)
                     }
                 }

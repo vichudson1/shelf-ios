@@ -22,22 +22,21 @@ extension Library {
     /// Adds a book to the library.
     ///
     /// The title is trimmed, and a blank title throws an error.
-    /// If an author with the same name already exists, the book uses
-    /// that author instead of adding a duplicate.
+    /// Each author who already exists in the library, matched by name,
+    /// is reused instead of being added as a duplicate.
     /// - Parameter book: The book to add.
     /// - Throws: ``LibraryError/blankTitle`` if the title is blank.
     func add(_ book: Book) throws(LibraryError) {
         let trimmed = book.title.trimmed
         guard Book.isValidTitle(trimmed) else { throw .blankTitle }
-        let author = fetchOrAdd(book.author)
-        book.author = author
+        book.authors = book.authors.map { fetchOrAdd($0) }
         book.title = trimmed
         books.append(book)
     }
 
     /// Removes a book from the library.
     ///
-    /// The book's author stays in ``authors``.
+    /// The book's authors stay in ``authors``.
     /// - Parameter book: The book to remove. Does nothing if it isn't in the library.
     func remove(_ book: Book) {
         books.removeAll { $0.id == book.id }

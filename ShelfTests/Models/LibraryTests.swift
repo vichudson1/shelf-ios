@@ -49,14 +49,21 @@ struct LibraryTests {
         try library.add(
             Book.sample(
                 title: "Project Hail Mary",
-                author: Author(
-                    firstName: "Andy",
-                    lastName: "Weir")))
+                authors: [
+                    Author(
+                        firstName: "Andy",
+                        lastName: "Weir")
+                ])
+        )
 
         try library.add(
             Book.sample(
                 title: "The Martian",
-                author: Author(firstName: "Andy")))
+                authors: [
+                    Author(firstName: "Andy")
+                ]
+            )
+        )
 
         #expect(library.authors.count == 2)
     }
@@ -69,27 +76,34 @@ struct LibraryTests {
             ("ANDY", "WEIR"),
             ("aNdY", "wEiR"),
             ("  Andy ", "Weir\n"),
-        ])
+        ]
+    )
     func addReusesMatchingAuthor(firstName: String, lastName: String) throws {
         let library = Library()
 
         let book1 = Book.sample(
             title: "Project Hail Mary",
-            author: Author(
-                firstName: "Andy",
-                lastName: "Weir"))
+            authors: [
+                Author(
+                    firstName: "Andy",
+                    lastName: "Weir")
+            ]
+        )
 
         let book2 = Book.sample(
             title: "The Martian",
-            author: Author(
-                firstName: firstName,
-                lastName: lastName))
+            authors: [
+                Author(
+                    firstName: firstName,
+                    lastName: lastName)
+            ]
+        )
 
         try library.add(book1)
         try library.add(book2)
 
         #expect(library.authors.count == 1)
-        #expect(book2.author === book1.author)
+        #expect(book2.authors == book1.authors)
     }
 
     @Test("Removing a book keeps the others")
@@ -107,5 +121,56 @@ struct LibraryTests {
         library.remove(book2)
 
         #expect(library.books == [book1, book3])
+    }
+
+    @Test("Co-authors stay in order")
+    func addKeepsAuthorOrder() throws {
+        let library = Library()
+
+        let book1 = Book.sample(
+            title: "Mort",
+            authors: [
+                Author(
+                    firstName: "Terry",
+                    lastName: "Pratchett")
+            ]
+        )
+
+        let book2 = Book.sample(
+            title: "Good Omens",
+            authors: [
+                Author(
+                    firstName: "Neil",
+                    lastName: "Gaiman"),
+                Author(
+                    firstName: "Terry",
+                    lastName: "Pratchett")
+            ]
+        )
+
+        try library.add(book1)
+        try library.add(book2)
+
+        #expect(library.authors.count == 2)
+        #expect(book1.authors.first == book2.authors.last)
+
+        let authors = book2.authors.map(\.displayName)
+        #expect(authors == ["Neil Gaiman", "Terry Pratchett"])
+    }
+
+    @Test("Books with no authors are saved")
+    func addAllowsNoAuthors() throws {
+        let library = Library()
+
+        let book1 = Book.sample(
+            title: "Beowulf",
+            authors: []
+        )
+
+        try library.add(book1)
+
+        #expect(library.books.count == 1)
+        #expect(library.authors.isEmpty)
+        #expect(library.books.first?.authorsDisplayString == "Unknown Author")
     }
 }

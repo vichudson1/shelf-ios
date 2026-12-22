@@ -13,11 +13,17 @@ import Observation
     /// The book's title.
     var title: String
 
-    /// The person who wrote the book.
-    var author: Author
+    /// The people who wrote the book, or empty if the author is unknown.
+    var authors: [Author]
 
     /// Where the reader is with this book.
     var status: ReadingStatus
+
+    /// A presentable string of author names or "Unknown Author" for empty authors.
+    var authorsDisplayString: String {
+        guard !authors.isEmpty else { return "Unknown Author" }
+        return authors.map(\.displayName).formatted()
+    }
 
     /// A stable identifier used for identity, equality, and hashing.
     let id: UUID
@@ -25,11 +31,11 @@ import Observation
     /// Creates a book.
     /// - Parameters:
     ///   - title: The book's title.
-    ///   - author: The person who wrote the book.
+    ///   - authors: The people who wrote the book.
     ///   - status: Where the reader is with this book.
-    init(title: String, author: Author, status: ReadingStatus) {
+    init(title: String, authors: [Author], status: ReadingStatus) {
         self.title = title
-        self.author = author
+        self.authors = authors
         self.status = status
         self.id = UUID()
     }

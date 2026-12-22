@@ -49,7 +49,7 @@ struct AddBookView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(role: .confirm) {
                         let author = Author(firstName: firstName, lastName: lastName)
-                        let book = Book(title: title, author: author, status: status)
+                        let book = Book(title: title, authors: [author], status: status)
                         do {
                             try library.add(book)
                             dismiss()

@@ -10,8 +10,8 @@
 extension Book {
     static func sample(
         title: String = "Dune",
-        author: Author = Author(firstName: "Frank", lastName: "Herbert")
+        authors: [Author] = [Author(firstName: "Frank", lastName: "Herbert")]
     ) -> Book {
-        Book(title: title, author: author, status: .unread)
+        Book(title: title, authors: authors, status: .unread)
     }
 }
