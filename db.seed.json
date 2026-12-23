@@ -24,6 +24,10 @@
       "id": "3BA05B57-54C2-4528-83FE-E392362293D2",
       "firstName": "Robert",
       "lastName": "Ludlum"
+    },
+    {
+      "id": "9D1F4B7A-2C36-4E85-A1D9-5B70E3C8F214",
+      "firstName": "Homer"
     }
   ],
   "books": [
@@ -59,6 +63,12 @@
       "title": "The Bourne Identity",
       "status": "unread",
       "authorIDs": ["3BA05B57-54C2-4528-83FE-E392362293D2"]
+    },
+    {
+      "id": "E47A0C92-6B5D-4F13-8E2A-D1936C7B50FA",
+      "title": "The Odyssey",
+      "status": "unread",
+      "authorIDs": ["9D1F4B7A-2C36-4E85-A1D9-5B70E3C8F214"]
     }
   ]
 }
