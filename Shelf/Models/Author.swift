@@ -32,10 +32,11 @@ import Observation
     /// - Parameters:
     ///   - firstName: The author's first name.
     ///   - lastName: The author's last name. A blank value is stored as `nil`.
-    init(firstName: String, lastName: String? = nil) {
+    ///   - id: The author's identifier. Defaults to a new one.
+    init(firstName: String, lastName: String? = nil, id: UUID = UUID()) {
         self.firstName = firstName.trimmed
         self.lastName = lastName?.nilIfBlank?.trimmed
-        self.id = UUID()
+        self.id = id
     }
 }
 
@@ -47,5 +48,17 @@ extension Author: Hashable {
 
     nonisolated func hash(into hasher: inout Hasher) {
         hasher.combine(id)
+    }
+}
+
+// MARK: - Creating from a Record
+extension Author {
+    /// Creates an author from a server record, keeping the server's identifier.
+    /// - Parameter record: The record to convert.
+    convenience init(record: AuthorRecord) {
+        self.init(
+            firstName: record.firstName,
+            lastName: record.lastName,
+            id: record.id)
     }
 }
