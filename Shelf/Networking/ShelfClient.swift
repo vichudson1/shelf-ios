@@ -12,29 +12,27 @@ struct ShelfClient {
 
     /// Fetches every author from the Shelf server.
     func fetchAuthors() async throws -> [AuthorRecord] {
-        let url = baseURL.appending(path: "authors")
-        let (data, response) = try await URLSession.shared.data(from: url)
-        guard let httpResponse = response as? HTTPURLResponse,
-            (200...299).contains(httpResponse.statusCode)
-        else {
-            throw URLError(.badServerResponse)
-        }
-        let authors = try JSONDecoder().decode([AuthorRecord].self, from: data)
-
-        return authors
+        try await fetch(from: "authors")
     }
 
     /// Fetches every book from the Shelf server.
     func fetchBooks() async throws -> [BookRecord] {
-        let url = baseURL.appending(path: "books")
+        try await fetch(from: "books")
+    }
+
+    /// Fetches JSON from the Shelf server and decodes it.
+    /// - Parameter path: The path to fetch, such as "books".
+    /// - Returns: The decoded response, in whatever type the caller asks for.
+    /// - Throws: `URLError` if the request fails or the server returns an error status,
+    ///   or `DecodingError` if the JSON doesn't match `Response`.
+    private func fetch<Response: Decodable>(from path: String) async throws -> Response {
+        let url = baseURL.appending(path: path)
         let (data, response) = try await URLSession.shared.data(from: url)
         guard let httpResponse = response as? HTTPURLResponse,
             (200...299).contains(httpResponse.statusCode)
         else {
             throw URLError(.badServerResponse)
         }
-        let books = try JSONDecoder().decode([BookRecord].self, from: data)
-
-        return books
+        return try JSONDecoder().decode(Response.self, from: data)
     }
 }
