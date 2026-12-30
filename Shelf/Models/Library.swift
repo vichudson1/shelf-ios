@@ -73,8 +73,20 @@ extension Library {
     /// - Parameters:
     ///   - authorRecords: Every author on the server.
     ///   - bookRecords: Every book on the server.
-    func load(authorRecords: [AuthorRecord], bookRecords: [BookRecord]) {
+    func replaceContents(authorRecords: [AuthorRecord], bookRecords: [BookRecord]) {
         authors = authorRecords.map { Author(record: $0) }
         books = bookRecords.map { Book(record: $0, allAuthors: authors) }
+    }
+
+    /// Loads every author and book from the server, replacing the library's contents.
+    ///
+    /// If either fetch fails, the library is left as it was.
+    /// - Parameter client: The client to fetch from.
+    /// - Throws: `URLError` if a request fails, or `DecodingError` if the JSON doesn't match.
+    func load(from client: ShelfClient) async throws {
+        let authorRecords = try await client.fetchAuthors()
+        let bookRecords = try await client.fetchBooks()
+
+        replaceContents(authorRecords: authorRecords, bookRecords: bookRecords)
     }
 }

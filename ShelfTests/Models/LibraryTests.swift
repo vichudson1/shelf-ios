@@ -175,8 +175,8 @@ struct LibraryTests {
         #expect(library.books.first?.authorsDisplayString == "Unknown Author")
     }
 
-    @Test("Loaded books share the library's authors")
-    func loadSharesAuthors() throws {
+    @Test("Replaced books share the library's authors")
+    func replaceContentsSharesAuthors() throws {
         let library = Library()
 
         let authorRecord = AuthorRecord(
@@ -187,7 +187,7 @@ struct LibraryTests {
         let book1 = BookRecord.sample(authorIDs: [authorRecord.id])
         let book2 = BookRecord.sample(authorIDs: [authorRecord.id])
 
-        library.load(authorRecords: [authorRecord], bookRecords: [book1, book2])
+        library.replaceContents(authorRecords: [authorRecord], bookRecords: [book1, book2])
 
         let author = try #require(library.authors.first)
 
@@ -198,8 +198,8 @@ struct LibraryTests {
         }
     }
 
-    @Test("Loading again replaces everything")
-    func loadReplacesContents() {
+    @Test("Replacing drops the old books and authors")
+    func replaceContentsDropsOldContents() {
         let library = Library()
 
         let authorRecord1 = AuthorRecord(
@@ -214,15 +214,15 @@ struct LibraryTests {
         let book1 = BookRecord.sample(authorIDs: [authorRecord1.id])
         let book2 = BookRecord.sample(authorIDs: [authorRecord2.id])
 
-        library.load(authorRecords: [authorRecord1], bookRecords: [book1])
-        library.load(authorRecords: [authorRecord2], bookRecords: [book2])
+        library.replaceContents(authorRecords: [authorRecord1], bookRecords: [book1])
+        library.replaceContents(authorRecords: [authorRecord2], bookRecords: [book2])
 
         #expect(library.authors.map(\.id) == [authorRecord2.id])
         #expect(library.books.map(\.id) == [book2.id])
     }
 
     @Test("Authors with the same name stay separate")
-    func loadKeepsSameNamedAuthorsSeparate() {
+    func replaceContentsKeepsSameNamedAuthorsSeparate() {
         let library = Library()
 
         let authorRecord1 = AuthorRecord(
@@ -234,7 +234,7 @@ struct LibraryTests {
             firstName: "John",
             lastName: "Smith")
 
-        library.load(authorRecords: [authorRecord1, authorRecord2], bookRecords: [])
+        library.replaceContents(authorRecords: [authorRecord1, authorRecord2], bookRecords: [])
 
         #expect(library.authors.count == 2)
     }
