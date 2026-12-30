@@ -12,6 +12,7 @@ struct ContentView: View {
     // MARK: - Properties
     let library: Library
     @State private var isAddingBook = false
+    @State private var loadFailed = false
 
     // MARK: - View
     var body: some View {
@@ -32,6 +33,14 @@ struct ContentView: View {
                     }
                 }
             }
+            .overlay {
+                if loadFailed && library.books.isEmpty {
+                    ContentUnavailableView(
+                        "Can't Load Your Books",
+                        systemImage: "exclamationmark.triangle",
+                        description: Text("Check your connection, then try again."))
+                }
+            }
             .navigationTitle("Shelf")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
@@ -47,6 +56,14 @@ struct ContentView: View {
             }
             .navigationDestination(for: Book.self) { book in
                 BookDetailView(book: book)
+            }
+        }
+        .task {
+            do {
+                try await library.load(from: ShelfClient())
+            } catch {
+                print(error)
+                loadFailed = true
             }
         }
     }
