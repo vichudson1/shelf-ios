@@ -13,6 +13,7 @@ struct ContentView: View {
     let library: Library
     @State private var isAddingBook = false
     @State private var loadFailed = false
+    @State private var loadAttempt = 0
 
     // MARK: - View
     var body: some View {
@@ -35,10 +36,17 @@ struct ContentView: View {
             }
             .overlay {
                 if loadFailed && library.books.isEmpty {
-                    ContentUnavailableView(
-                        "Can't Load Your Books",
-                        systemImage: "exclamationmark.triangle",
-                        description: Text("Check your connection, then try again."))
+                    ContentUnavailableView {
+                        Label(
+                            "Can't Load Your Books",
+                            systemImage: "exclamationmark.triangle")
+                    } description: {
+                        Text("Check your connection.")
+                    } actions: {
+                        Button("Try Again") {
+                            loadAttempt += 1
+                        }
+                    }
                 }
             }
             .navigationTitle("Shelf")
@@ -58,9 +66,10 @@ struct ContentView: View {
                 BookDetailView(book: book)
             }
         }
-        .task {
+        .task(id: loadAttempt) {
             do {
                 try await library.load(from: ShelfClient())
+                loadFailed = false
             } catch {
                 print(error)
                 loadFailed = true
