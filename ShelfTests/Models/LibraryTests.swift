@@ -5,6 +5,7 @@
 //  Created by Victor Hudson on 11/5/26.
 //
 
+import Foundation
 import Testing
 
 @testable import Shelf
@@ -144,7 +145,7 @@ struct LibraryTests {
                     lastName: "Gaiman"),
                 Author(
                     firstName: "Terry",
-                    lastName: "Pratchett")
+                    lastName: "Pratchett"),
             ]
         )
 
@@ -172,5 +173,69 @@ struct LibraryTests {
         #expect(library.books.count == 1)
         #expect(library.authors.isEmpty)
         #expect(library.books.first?.authorsDisplayString == "Unknown Author")
+    }
+
+    @Test("Loaded books share the library's authors")
+    func loadSharesAuthors() throws {
+        let library = Library()
+
+        let authorRecord = AuthorRecord(
+            id: UUID(),
+            firstName: "Anne",
+            lastName: "Rice")
+
+        let book1 = BookRecord.sample(authorIDs: [authorRecord.id])
+        let book2 = BookRecord.sample(authorIDs: [authorRecord.id])
+
+        library.load(authorRecords: [authorRecord], bookRecords: [book1, book2])
+
+        let author = try #require(library.authors.first)
+
+        #expect(library.books.count == 2)
+        #expect(library.authors.count == 1)
+        for book in library.books {
+            #expect(author === book.authors.first)
+        }
+    }
+
+    @Test("Loading again replaces everything")
+    func loadReplacesContents() {
+        let library = Library()
+
+        let authorRecord1 = AuthorRecord(
+            id: UUID(),
+            firstName: "Anne",
+            lastName: "Rice")
+        let authorRecord2 = AuthorRecord(
+            id: UUID(),
+            firstName: "Ian",
+            lastName: "Fleming")
+
+        let book1 = BookRecord.sample(authorIDs: [authorRecord1.id])
+        let book2 = BookRecord.sample(authorIDs: [authorRecord2.id])
+
+        library.load(authorRecords: [authorRecord1], bookRecords: [book1])
+        library.load(authorRecords: [authorRecord2], bookRecords: [book2])
+
+        #expect(library.authors.map(\.id) == [authorRecord2.id])
+        #expect(library.books.map(\.id) == [book2.id])
+    }
+
+    @Test("Authors with the same name stay separate")
+    func loadKeepsSameNamedAuthorsSeparate() {
+        let library = Library()
+
+        let authorRecord1 = AuthorRecord(
+            id: UUID(),
+            firstName: "John",
+            lastName: "Smith")
+        let authorRecord2 = AuthorRecord(
+            id: UUID(),
+            firstName: "John",
+            lastName: "Smith")
+
+        library.load(authorRecords: [authorRecord1, authorRecord2], bookRecords: [])
+
+        #expect(library.authors.count == 2)
     }
 }

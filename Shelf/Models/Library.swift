@@ -64,3 +64,17 @@ extension Library {
         return existingAuthor
     }
 }
+
+// MARK: - Server Importing
+extension Library {
+    /// Replaces the library's contents with records from the server.
+    ///
+    /// Authors are matched to books by identifier, not by name.
+    /// - Parameters:
+    ///   - authorRecords: Every author on the server.
+    ///   - bookRecords: Every book on the server.
+    func load(authorRecords: [AuthorRecord], bookRecords: [BookRecord]) {
+        authors = authorRecords.map { Author(record: $0) }
+        books = bookRecords.map { Book(record: $0, allAuthors: authors) }
+    }
+}
