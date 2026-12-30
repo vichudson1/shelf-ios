@@ -33,11 +33,12 @@ import Observation
     ///   - title: The book's title.
     ///   - authors: The people who wrote the book.
     ///   - status: Where the reader is with this book.
-    init(title: String, authors: [Author], status: ReadingStatus) {
+    ///   - id: The book's identifier, defaults to a new one.
+    init(title: String, authors: [Author], status: ReadingStatus, id: UUID = UUID()) {
         self.title = title
         self.authors = authors
         self.status = status
-        self.id = UUID()
+        self.id = id
     }
 }
 
@@ -59,5 +60,28 @@ extension Book {
     /// - Returns: `true` if the title has at least one non-whitespace character.
     static func isValidTitle(_ title: String) -> Bool {
         !title.isBlank
+    }
+}
+
+// MARK: - Creating from a Record
+extension Book {
+    /// Creates a book from a server record, keeping the server's identifier.
+    ///
+    /// Authors keep the record's order. An ID with no matching author is skipped.
+    /// - Parameters:
+    ///   - record: The record to convert.
+    ///   - allAuthors: The authors to search for the book's own.
+    convenience init(record: BookRecord, allAuthors: [Author]) {
+        let bookAuthors = record.authorIDs.compactMap { id in
+            allAuthors.first { author in
+                author.id == id
+            }
+        }
+
+        self.init(
+            title: record.title,
+            authors: bookAuthors,
+            status: record.status,
+            id: record.id)
     }
 }
