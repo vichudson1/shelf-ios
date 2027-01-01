@@ -29,7 +29,7 @@ extension BookRecord {
 }
 
 extension Library {
-    static func sample(server: BookServer = WorkingBookServer()) -> Library {
+    static func sample(server: any BookServer = WorkingBookServer()) -> Library {
         Library(server: server)
     }
 }
