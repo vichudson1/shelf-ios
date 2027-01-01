@@ -108,7 +108,7 @@ struct LibraryTests {
     }
 
     @Test("Removing a book keeps the others")
-    func removeKeepsOtherBooks() throws {
+    func removeKeepsOtherBooks() async throws {
         let library = Library.sample()
 
         let book1 = Book.sample(title: "Dune")
@@ -119,7 +119,7 @@ struct LibraryTests {
         try library.add(book2)
         try library.add(book3)
 
-        library.remove(book2)
+        try await library.remove(book2)
 
         #expect(library.books == [book1, book3])
     }

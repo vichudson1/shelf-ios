@@ -43,12 +43,26 @@ extension Library {
         books.append(book)
     }
 
-    /// Removes a book from the library.
+    /// Removes a book from the library and deletes it from the server.
     ///
+    /// The book leaves ``books`` right away, before the server answers.
+    /// If the server can't delete it, the book goes back where it was.
     /// The book's authors stay in ``authors``.
     /// - Parameter book: The book to remove. Does nothing if it isn't in the library.
-    func remove(_ book: Book) {
-        books.removeAll { $0.id == book.id }
+    /// - Throws: An error if the server couldn't delete the book.
+    func remove(_ book: Book) async throws {
+        guard let index = books.firstIndex(where: { $0.id == book.id }) else {
+            return
+        }
+        books.remove(at: index)
+        do {
+            try await server.deleteBook(id: book.id)
+        } catch {
+            // Other books may have been removed while we waited, so the old spot may be gone.
+            let insertIndex = min(index, books.count)
+            books.insert(book, at: insertIndex)
+            throw error
+        }
     }
 }
 

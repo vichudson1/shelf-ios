@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var isAddingBook = false
     @State private var loadFailed = false
     @State private var loadAttempt = 0
+    @State private var deleteFailed = false
 
     // MARK: - View
     var body: some View {
@@ -28,11 +29,27 @@ struct ContentView: View {
                 }
                 .swipeActions {
                     Button(role: .destructive) {
-                        library.remove(book)
+                        Task {
+                            do {
+                                try await library.remove(book)
+                            } catch {
+                                deleteFailed = true
+                            }
+                        }
                     } label: {
                         Label("Delete", systemImage: "trash")
                     }
                 }
+            }
+            .alert(
+                "Couldn't Delete Book",
+                isPresented: $deleteFailed
+            ) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(
+                    "The book has been returned to your list. Check your connection and try again."
+                )
             }
             .overlay {
                 if loadFailed && library.books.isEmpty {
