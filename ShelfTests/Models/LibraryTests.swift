@@ -238,4 +238,27 @@ struct LibraryTests {
 
         #expect(library.authors.count == 2)
     }
+
+    @Test("A failed delete puts the book back in its place")
+    func removeRestoresBookOnFailure() async throws {
+        let library = Library.sample(server: FailingBookServer())
+        let book1 = Book.sample(
+            title: "Dune"
+        )
+        let book2 = Book.sample(
+            title: "Emma"
+        )
+        let book3 = Book.sample(
+            title: "Holes"
+        )
+        try library.add(book1)
+        try library.add(book2)
+        try library.add(book3)
+
+        await #expect(throws: URLError.self) {
+            try await library.remove(book2)
+        }
+
+        #expect(library.books.map(\.title) == ["Dune", "Emma", "Holes"])
+    }
 }
