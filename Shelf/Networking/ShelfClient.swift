@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct ShelfClient {
+struct ShelfClient: BookServer {
     private let baseURL = URL(string: "http://localhost:3000")!
 
     /// Fetches every author from the Shelf server.

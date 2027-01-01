@@ -9,7 +9,7 @@ import SwiftUI
 
 @main
 struct ShelfApp: App {
-    @State private var library = Library()
+    @State private var library = Library(server: ShelfClient())
 
     var body: some Scene {
         WindowGroup {

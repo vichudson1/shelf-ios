@@ -68,7 +68,7 @@ struct ContentView: View {
         }
         .task(id: loadAttempt) {
             do {
-                try await library.load(from: ShelfClient())
+                try await library.load()
                 loadFailed = false
             } catch {
                 print(error)

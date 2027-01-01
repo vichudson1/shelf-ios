@@ -15,6 +15,15 @@ import Observation
 
     /// Every unique author in the library, added automatically by ``add(_:)``.
     private(set) var authors: [Author] = []
+
+    /// Where the library gets its books and saves its changes.
+    private let server: any BookServer
+
+    /// Creates an empty library that talks to the given server.
+    /// - Parameter server: Where the library gets its books and saves its changes.
+    init(server: any BookServer) {
+        self.server = server
+    }
 }
 
 // MARK: - Book Management
@@ -81,11 +90,10 @@ extension Library {
     /// Loads every author and book from the server, replacing the library's contents.
     ///
     /// If either fetch fails, the library is left as it was.
-    /// - Parameter client: The client to fetch from.
-    /// - Throws: `URLError` if a request fails, or `DecodingError` if the JSON doesn't match.
-    func load(from client: ShelfClient) async throws {
-        let authorRecords = try await client.fetchAuthors()
-        let bookRecords = try await client.fetchBooks()
+    /// - Throws: An error if either fetch fails.
+    func load() async throws {
+        let authorRecords = try await server.fetchAuthors()
+        let bookRecords = try await server.fetchBooks()
 
         replaceContents(authorRecords: authorRecords, bookRecords: bookRecords)
     }

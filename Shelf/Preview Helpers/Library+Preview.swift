@@ -11,7 +11,7 @@
 
         /// Returns a sample library for view previews.
         static var preview: Library {
-            let library = Library()
+            let library = Library(server: ShelfClient())
 
             let book1 = Book(
                 title: "Interview with the Vampire",

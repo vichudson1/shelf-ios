@@ -14,7 +14,7 @@ import Testing
 struct LibraryTests {
     @Test("Clean titles are saved as-is")
     func addKeepsCleanTitle() throws {
-        let library = Library()
+        let library = Library.sample()
 
         try library.add(Book.sample())
 
@@ -24,7 +24,7 @@ struct LibraryTests {
 
     @Test("Titles are trimmed")
     func addTrimsTitle() throws {
-        let library = Library()
+        let library = Library.sample()
 
         try library.add(Book.sample(title: " Dune\n"))
 
@@ -34,7 +34,7 @@ struct LibraryTests {
 
     @Test("Blank titles are rejected", arguments: ["", "   ", "\n"])
     func addRejectsBlankTitle(title: String) {
-        let library = Library()
+        let library = Library.sample()
 
         #expect(throws: LibraryError.blankTitle) {
             try library.add(Book.sample(title: title))
@@ -45,7 +45,7 @@ struct LibraryTests {
 
     @Test("Different authors stay separate")
     func addKeepsDifferentAuthorsSeparate() throws {
-        let library = Library()
+        let library = Library.sample()
 
         try library.add(
             Book.sample(
@@ -80,7 +80,7 @@ struct LibraryTests {
         ]
     )
     func addReusesMatchingAuthor(firstName: String, lastName: String) throws {
-        let library = Library()
+        let library = Library.sample()
 
         let book1 = Book.sample(
             title: "Project Hail Mary",
@@ -109,7 +109,7 @@ struct LibraryTests {
 
     @Test("Removing a book keeps the others")
     func removeKeepsOtherBooks() throws {
-        let library = Library()
+        let library = Library.sample()
 
         let book1 = Book.sample(title: "Dune")
         let book2 = Book.sample(title: "Emma")
@@ -126,7 +126,7 @@ struct LibraryTests {
 
     @Test("Co-authors stay in order")
     func addKeepsAuthorOrder() throws {
-        let library = Library()
+        let library = Library.sample()
 
         let book1 = Book.sample(
             title: "Mort",
@@ -161,7 +161,7 @@ struct LibraryTests {
 
     @Test("Books with no authors are saved")
     func addAllowsNoAuthors() throws {
-        let library = Library()
+        let library = Library.sample()
 
         let book1 = Book.sample(
             title: "Beowulf",
@@ -177,7 +177,7 @@ struct LibraryTests {
 
     @Test("Replaced books share the library's authors")
     func replaceContentsSharesAuthors() throws {
-        let library = Library()
+        let library = Library.sample()
 
         let authorRecord = AuthorRecord(
             id: UUID(),
@@ -200,7 +200,7 @@ struct LibraryTests {
 
     @Test("Replacing drops the old books and authors")
     func replaceContentsDropsOldContents() {
-        let library = Library()
+        let library = Library.sample()
 
         let authorRecord1 = AuthorRecord(
             id: UUID(),
@@ -223,7 +223,7 @@ struct LibraryTests {
 
     @Test("Authors with the same name stay separate")
     func replaceContentsKeepsSameNamedAuthorsSeparate() {
-        let library = Library()
+        let library = Library.sample()
 
         let authorRecord1 = AuthorRecord(
             id: UUID(),

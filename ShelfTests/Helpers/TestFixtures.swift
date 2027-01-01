@@ -27,3 +27,9 @@ extension BookRecord {
             authorIDs: authorIDs)
     }
 }
+
+extension Library {
+    static func sample(server: BookServer = WorkingBookServer()) -> Library {
+        Library(server: server)
+    }
+}
