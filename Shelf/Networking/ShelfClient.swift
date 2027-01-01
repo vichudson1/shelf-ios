@@ -20,6 +20,25 @@ struct ShelfClient {
         try await fetch(from: "books")
     }
 
+    /// Deletes a book from the Shelf server.
+    ///
+    /// A book the server can't find counts as deleted.
+    /// - Parameter id: The identifier of the book to delete.
+    /// - Throws: `URLError` if the request fails or the server returns any other error status.
+    func deleteBook(id: UUID) async throws {
+        let url = baseURL.appending(components: "books", id.uuidString)
+        let request = URLRequest(url: url, method: .delete)
+
+        let (_, response) = try await URLSession.shared.data(for: request)
+        // A 404 means the book is already gone, which is what we wanted.
+        guard let httpResponse = response as? HTTPURLResponse,
+            (200...299).contains(httpResponse.statusCode)
+                || httpResponse.statusCode == 404
+        else {
+            throw URLError(.badServerResponse)
+        }
+    }
+
     /// Fetches JSON from the Shelf server and decodes it.
     /// - Parameter path: The path to fetch, such as "books".
     /// - Returns: The decoded response, in whatever type the caller asks for.
